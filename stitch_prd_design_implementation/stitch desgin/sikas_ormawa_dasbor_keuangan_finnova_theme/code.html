@@ -1,0 +1,589 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIKAS Ormawa - Dasbor Keuangan</title>
+<!-- Google Font: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Tailwind CSS v3 with Forms & Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Custom Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#EEF0FF',
+              100: '#E0E3FF',
+              400: '#7B70F5',
+              500: '#5B4FE9',
+              600: '#4C3ED8',
+              700: '#3D31B8',
+            },
+            surface: {
+              canvas: '#EEF0F7',
+              dark: '#1C1B2E',
+              darkCard: '#25243C',
+              darkHover: '#2E2D4A',
+            }
+          },
+          borderRadius: {
+            '4xl': '32px',
+            '3xl': '24px',
+            '2xl': '20px',
+          },
+          boxShadow: {
+            'soft-card': '0 20px 40px -15px rgba(28, 27, 46, 0.06)',
+            'elevated': '0 25px 60px -15px rgba(91, 79, 233, 0.18)',
+            'inner-glow': 'inset 0 1px 1px 0 rgba(255, 255, 255, 0.25)',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Style Module: Base & Typography -->
+<style data-purpose="base-styling">
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #EEF0F7;
+      color: #1C1B2E;
+      -webkit-font-smoothing: antialiased;
+    }
+    .num-tabular {
+      font-feature-settings: "tnum";
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom Scrollbar for Sleek Inner Dark Panel */
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #1C1B2E;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #3B3959;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen p-4 md:p-8 flex items-center justify-center">
+<!-- BEGIN: MainDashboardContainer -->
+<!-- Outer giant card mimicking Finnova's signature container -->
+<main class="w-full max-w-[1440px] bg-white rounded-4xl shadow-soft-card border border-white/80 p-6 md:p-8">
+<!-- BEGIN: TopHeaderNavigation -->
+<header class="flex flex-col xl:flex-row items-center justify-between gap-5 pb-6 border-b border-gray-100" data-purpose="header-navigation">
+<!-- Brand Logo & Counter Pill -->
+<div class="flex items-center gap-4 w-full xl:w-auto justify-between xl:justify-start">
+<div class="flex items-center gap-3 gap-3.5">
+<!-- Geometric Purple Ribbon Icon -->
+<div class="flex items-center justify-center flex-shrink-0"><img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYXoRv_7sjjkWE6a4mqgSfQL3YFaBtoN3iYyNBwwJTDKeYe9cYmO3Ep8fSen8kEl4bGNyYDe22DKS1OidauHJsQ1SuHyb_XgFAwpiHkSx5sZ2nj92W9LQoupyQgN9zGL7JfMazzpz9G8-f4TVcX6CgsOCe_qz8e7nlOszQ89mHp-cD9eBMACFruhPIgkDT_XT8W-yvjZs2GD5MPBn-wMsFOtEDVB1NauPG4QVefa2TlHK-KDyaUO1t" alt="SIKAS Ormawa Logo" class="h-12 w-auto object-contain"></div>
+<div>
+<h1 class="font-extrabold text-base tracking-tight leading-none text-slate-900">SIKAS ORMAWA</h1>
+<p class="text-[11px] font-medium text-slate-400 mt-1">Kas Transparan, Organisasi Tepercaya</p>
+</div>
+</div>
+<!-- Pill Counter (Finnova '80' badge style) -->
+<span class="inline-flex items-center justify-center h-8 px-3 rounded-full bg-slate-100 text-xs font-bold text-slate-700">
+          80
+        </span>
+</div>
+<!-- Center Pill Navigation Bar -->
+<nav class="flex items-center bg-[#1C1B2E] p-1.5 rounded-full shadow-inner gap-1 overflow-x-auto max-w-full" data-purpose="primary-tabs">
+<a class="inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-xs font-semibold text-white bg-brand-500 shadow-md shadow-brand-500/40 transition-all" href="#ikhtisar">
+<span class="text-sm leading-none">+</span> Ikhtisar
+        </a>
+<a class="px-4 py-2 rounded-full text-xs font-semibold text-slate-300 hover:text-white transition-colors" href="#pengajuan">
+          Estimates
+        </a>
+<a class="px-4 py-2 rounded-full text-xs font-semibold text-slate-300 hover:text-white transition-colors" href="#permintaan">
+          Permintaan
+        </a>
+<a class="px-4 py-2 rounded-full text-xs font-semibold text-slate-300 hover:text-white transition-colors" href="#mutasi">
+          Mutasi Kas
+        </a>
+<a class="px-4 py-2 rounded-full text-xs font-semibold text-slate-300 hover:text-white transition-colors" href="#laporan">
+          Laporan
+        </a>
+<a class="px-4 py-2 rounded-full text-xs font-semibold text-slate-300 hover:text-white transition-colors" href="#checkout">
+          Checkouts
+        </a>
+</nav>
+<!-- Right Action Utilities & User Avatar -->
+<div class="flex items-center gap-2 self-end xl:self-auto" data-purpose="header-utilities">
+<!-- Quick Action Utility Buttons -->
+<button aria-label="Dokumen" class="w-9 h-9 rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200/70 flex items-center justify-center text-slate-600 transition-colors" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.5L19 7.5V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<button aria-label="Tagihan" class="w-9 h-9 rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200/70 flex items-center justify-center text-slate-600 transition-colors" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<button aria-label="Kalender" class="w-9 h-9 rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200/70 flex items-center justify-center text-slate-600 transition-colors" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<button aria-label="Sinkronisasi" class="w-9 h-9 rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200/70 flex items-center justify-center text-slate-600 transition-colors" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<!-- Bell Notification with Red Badge -->
+<button aria-label="Notifikasi" class="relative w-9 h-9 rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200/70 flex items-center justify-center text-slate-600 transition-colors" type="button">
+<span class="absolute top-2 right-2 w-2 h-2 bg-rose-500 rounded-full ring-2 ring-white"></span>
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<!-- User Profile Avatar -->
+<div class="flex items-center gap-2.5 pl-2 ml-1 border-l border-slate-200">
+<img alt="Nadia Safitri - Bendahara HMTI" class="w-9 h-9 rounded-full object-cover ring-2 ring-brand-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0c-0Si2UaU-q4xo0TtuPBAqZ_-jbZ1P1sjtG14klOqzTU_EJKLPZt-OCIq2QzY0Cb8v6A_eAXG3It_eNhuAp8RJbt-gntZwoQc4BnnrB0sjJN8g---OXMttjRFSU-xIMVcyJmryxDN8MpTJ6Iwe7u3O2qqx6rSwF5dq9NETXO5aLGDWK7nCzcuYCIiI-_k7CGta43WEk4ab-n9D1eqjjuQMQvKkNaKhWMtapWmWw">
+<div class="hidden 2xl:block text-left">
+<p class="text-xs font-bold leading-tight text-slate-800">Nadia Safitri</p>
+<p class="text-[10px] text-slate-400">Bendahara HMTI</p>
+</div>
+</div>
+</div>
+</header>
+<!-- END: TopHeaderNavigation -->
+<!-- BEGIN: TitleAndActionSection -->
+<section class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mt-6 mb-7" data-purpose="title-bar">
+<div class="flex items-center gap-3.5">
+<button aria-label="Kembali" class="w-10 h-10 rounded-full border border-slate-200/80 hover:bg-slate-50 flex items-center justify-center text-slate-600 transition">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div>
+<h2 class="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900">Dasbor Keuangan</h2>
+<p class="text-xs md:text-sm text-slate-400 font-normal mt-0.5">Ringkasan posisi kas, arus keuangan program kerja, dan status permohonan ormawa.</p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center gap-2.5 self-stretch md:self-auto justify-end">
+<button aria-label="Filter Tampilan" class="w-10 h-10 rounded-2xl border border-slate-200/80 hover:bg-slate-50 flex items-center justify-center text-slate-600 transition" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+<path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<button class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-brand-500 hover:bg-brand-600 text-white font-semibold text-xs md:text-sm shadow-md shadow-brand-500/30 transition" type="button">
+<span class="text-base font-bold leading-none">+</span> Pengajuan Dana
+        </button>
+</div>
+</section>
+<!-- END: TitleAndActionSection -->
+<!-- BEGIN: KPICardsGrid -->
+<!-- 4 Proportional Finnova style cards -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6" data-purpose="metric-kpi-cards">
+<!-- CARD 1: Saldo Kas Ormawa with Workplace Imagery -->
+<div class="bg-[#F8F9FD] rounded-3xl p-5 border border-slate-100 flex flex-col justify-between relative overflow-hidden group">
+<div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-400">Saldo Kas Ormawa</span>
+<span class="w-5 h-5 rounded-full border border-rose-200 text-rose-500 flex items-center justify-center text-[10px] font-bold">!</span>
+</div>
+<div class="text-2xl font-black text-slate-900 mt-2 num-tabular">
+            Rp 24.850.000
+          </div>
+<div class="flex items-center gap-1.5 mt-1 text-[11px] font-semibold text-rose-500">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 10l7-7m0 0l7 7m-7-7v18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
+<span>12.5% dari bulan lalu</span>
+</div>
+</div>
+<!-- Aesthetic Clean Workspace Visual Asset -->
+<div class="mt-4 rounded-2xl overflow-hidden h-24 w-full bg-slate-200">
+<img alt="Meja kerja minimalis bendahara ormawa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUa4f5YQXvYvuU04Ruc2nEHPNV6rDSNy9tAcUUrOVw-7bhDy24tBLeHCrh02-1E6DwOU5ksN_y3gZ6CqYLI83a6k9c-DCRpnZ3VzNAZHTKVpevynIuLf_qaxf_0vSfgldceTeQIyXsdZIYpvbsy5jKF29zuUvWEJCKBYLof0SMPZf1ZsJ8o8kIjE1beFS2tJ_ff54m7gyIiqDi-K8GlFhULkOjRRw_8xSiVulGwuI">
+</div>
+</div>
+<!-- CARD 2: Pemasukan Semester Ini with Purple Bar Chart -->
+<div class="bg-[#F8F9FD] rounded-3xl p-5 border border-slate-100 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-400">Pemasukan Semester Ini</span>
+<div class="w-7 h-7 rounded-lg bg-indigo-50 text-brand-500 flex items-center justify-center">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</div>
+<div class="text-2xl font-black text-slate-900 mt-2 num-tabular">
+            Rp 38.200.000
+          </div>
+<div class="flex items-center gap-1.5 mt-1 text-[11px] font-semibold text-brand-500">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 10l7-7m0 0l7 7m-7-7v18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
+<span>8.2% target tercapai</span>
+</div>
+</div>
+<!-- Mini Bar Chart Bulanan -->
+<div class="mt-4 pt-3 flex items-end justify-between gap-1 h-24">
+<div class="flex flex-col items-center gap-1.5 flex-1">
+<div class="w-full max-w-[14px] bg-brand-100 rounded-t-md h-5"></div>
+<span class="text-[9px] font-semibold text-slate-400">Jul</span>
+</div>
+<div class="flex flex-col items-center gap-1.5 flex-1">
+<div class="w-full max-w-[14px] bg-brand-100 rounded-t-md h-9"></div>
+<span class="text-[9px] font-semibold text-slate-400">Agu</span>
+</div>
+<div class="flex flex-col items-center gap-1.5 flex-1">
+<div class="w-full max-w-[14px] bg-brand-200 rounded-t-md h-12"></div>
+<span class="text-[9px] font-semibold text-slate-400">Sep</span>
+</div>
+<div class="flex flex-col items-center gap-1.5 flex-1">
+<div class="w-full max-w-[14px] bg-brand-400 rounded-t-md h-16"></div>
+<span class="text-[9px] font-semibold text-slate-400">Okt</span>
+</div>
+<div class="flex flex-col items-center gap-1.5 flex-1">
+<div class="w-full max-w-[14px] bg-brand-500 rounded-t-md h-20"></div>
+<span class="text-[9px] font-semibold text-slate-400">Nov</span>
+</div>
+<div class="flex flex-col items-center gap-1.5 flex-1">
+<div class="w-full max-w-[14px] bg-brand-600 rounded-t-md h-24 shadow-sm shadow-brand-500/40"></div>
+<span class="text-[9px] font-semibold text-slate-900 font-bold">Des</span>
+</div>
+</div>
+</div>
+<!-- CARD 3: Rata-rata Waktu Validasi with Dot-Line Curve Chart -->
+<div class="bg-[#F8F9FD] rounded-3xl p-5 border border-slate-100 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-400">Rata-rata Waktu Validasi</span>
+<div class="w-7 h-7 rounded-lg bg-teal-50 text-teal-500 flex items-center justify-center">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</div>
+<div class="text-2xl font-black text-slate-900 mt-2 num-tabular">
+            1.8 <span class="text-base font-semibold text-slate-500">hari</span>
+</div>
+<div class="flex items-center gap-1.5 mt-1 text-[11px] font-semibold text-teal-500">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 14l-7 7m0 0l-7-7m7 7V3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
+<span>2 hari lebih cepat</span>
+</div>
+</div>
+<!-- SVG Curved Dot Line Chart mimicking Finnova -->
+<div class="mt-4 h-24 w-full relative flex items-center">
+<svg class="w-full h-full overflow-visible" fill="none" viewBox="0 0 180 60">
+<!-- Smooth Curved Path -->
+<path d="M 0 52 C 30 46, 50 48, 70 34 C 90 20, 110 30, 130 14 C 150 0, 165 8, 180 2" fill="none" stroke="#5B4FE9" stroke-linecap="round" stroke-width="2"></path>
+<!-- Points with outer ring -->
+<circle cx="10" cy="50" fill="#5B4FE9" r="3" stroke="#fff" stroke-width="1.5"></circle>
+<circle cx="45" cy="47" fill="#5B4FE9" r="3" stroke="#fff" stroke-width="1.5"></circle>
+<circle cx="70" cy="34" fill="#5B4FE9" r="3" stroke="#fff" stroke-width="1.5"></circle>
+<circle cx="100" cy="27" fill="#5B4FE9" r="3" stroke="#fff" stroke-width="1.5"></circle>
+<circle cx="130" cy="14" fill="#5B4FE9" r="3.5" stroke="#fff" stroke-width="1.5"></circle>
+<circle cx="160" cy="7" fill="#5B4FE9" r="3" stroke="#fff" stroke-width="1.5"></circle>
+<circle cx="178" cy="2" fill="#5B4FE9" r="3.5" stroke="#fff" stroke-width="1.5"></circle>
+</svg>
+</div>
+</div>
+<!-- CARD 4: Kas Tersedia & Rekening with Finnova Account Selector -->
+<div class="bg-[#F8F9FD] rounded-3xl p-5 border border-slate-100 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-slate-400">Kas Tersedia &amp; Rekening</span>
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-[10px] font-bold">Likuid</span>
+<button aria-label="Detail Kas" class="w-6 h-6 rounded-full hover:bg-slate-200/50 flex items-center justify-center text-slate-400">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</div>
+<div class="text-2xl font-black text-slate-900 mt-2 num-tabular">
+            Rp 18.650.000
+          </div>
+<span class="text-[11px] font-medium text-slate-400 mt-1 block">Tersedia segera untuk dicairkan</span>
+</div>
+<!-- Horizontal Account Mini Switcher Cards -->
+<div class="mt-4 pt-1 flex items-center justify-between gap-1.5">
+<!-- Mandiri Mini Card -->
+<div class="p-1.5 rounded-xl border border-slate-200 bg-white flex flex-col items-center flex-1 cursor-pointer hover:border-brand-400 transition">
+<span class="text-[9px] font-bold text-slate-400">•••• 4242</span>
+<span class="text-[10px] font-semibold text-slate-700 mt-0.5">Mandiri</span>
+</div>
+<!-- BNI Kas (Active Pill Purple) -->
+<div class="p-1.5 rounded-xl bg-gradient-to-b from-[#6A5DF2] to-[#5B4FE9] text-white flex flex-col items-center flex-1 shadow-md shadow-brand-500/30">
+<span class="text-[9px] font-medium text-brand-100">•••• 6789</span>
+<span class="text-[10px] font-bold mt-0.5">BNI Kas</span>
+</div>
+<!-- Tunai Mini Card -->
+<div class="p-1.5 rounded-xl border border-slate-200 bg-white flex flex-col items-center flex-1 cursor-pointer hover:border-brand-400 transition">
+<span class="text-[9px] font-bold text-slate-400">•••• 1234</span>
+<span class="text-[10px] font-semibold text-slate-700 mt-0.5">Tunai</span>
+</div>
+<!-- Action Pill Button -->
+<button class="px-2.5 py-2 rounded-xl bg-[#1C1B2E] hover:bg-slate-900 text-white text-[10px] font-bold whitespace-nowrap transition" type="button">
+            Tarik
+          </button>
+</div>
+</div>
+</section>
+<!-- END: KPICardsGrid -->
+<!-- BEGIN: FilterBarSection -->
+<section class="flex flex-wrap items-center justify-between gap-3 mb-6" data-purpose="filtering-toolbar">
+<div class="flex flex-wrap items-center gap-2">
+<!-- Active Filter Badge -->
+<div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900 text-white text-xs font-semibold">
+<span>Filter aktif</span>
+<span class="w-4 h-4 rounded-full bg-white/20 text-white text-[10px] flex items-center justify-center font-bold">2</span>
+</div>
+<!-- Filter Dropdown 1 -->
+<div class="relative">
+<select aria-label="Ormawa atau Komisi" class="appearance-none bg-white border border-slate-200 rounded-full pl-3.5 pr-8 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-300 focus:outline-none focus:ring-1 focus:ring-brand-500 cursor-pointer">
+<option>Semua ormawa/komisi</option>
+<option>HMTI (Teknik Industri)</option>
+<option>BEM Fakultas Teknik</option>
+<option>UKM Olahraga</option>
+<option>Biro Riset Mahasiswa</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-400">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</div>
+<!-- Filter Dropdown 2 -->
+<div class="relative">
+<select aria-label="Status Permohonan" class="appearance-none bg-white border border-slate-200 rounded-full pl-3.5 pr-8 py-1.5 text-xs font-semibold text-slate-700 hover:border-slate-300 focus:outline-none focus:ring-1 focus:ring-brand-500 cursor-pointer">
+<option>Semua status</option>
+<option>Perlu Validasi</option>
+<option>Disetujui</option>
+<option>Tercatat</option>
+<option>Ditolak</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2.5 text-slate-400">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</div>
+</div>
+<!-- Right Date Pickers and Search -->
+<div class="flex flex-wrap items-center gap-2">
+<button class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-slate-300 transition" type="button">
+<span>November 2024</span>
+<svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<button class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:border-slate-300 transition" type="button">
+<span>Desember 2024</span>
+<svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<!-- Search Bar with Input -->
+<div class="relative min-w-[200px] sm:min-w-[240px]">
+<input class="w-full bg-white border border-slate-200 rounded-full pl-3.5 pr-8 py-1.5 text-xs text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-brand-500" placeholder="Cari transaksi / ID..." type="text">
+<div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none text-slate-400">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</div>
+</div>
+</section>
+<!-- END: FilterBarSection -->
+<!-- BEGIN: FinnovaCutoutTabsHeader -->
+<!-- Middle Floating Cutout Tab Bridge identical to Finnova UI -->
+<div class="flex justify-center -mb-3 relative z-10" data-purpose="middle-segment-pill">
+<div class="inline-flex items-center p-1 bg-white rounded-full shadow-md border border-slate-200/60 gap-1">
+<button class="px-4 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900 transition" type="button">
+          Semua Aktivitas
+        </button>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 hover:text-slate-900 transition" type="button">
+<span>Menunggu Respon</span>
+<span class="px-1.5 py-0.2 rounded-full bg-slate-100 text-[10px] text-slate-700 font-bold">3</span>
+</button>
+<button class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-bold text-white bg-brand-500 shadow-sm shadow-brand-500/40" type="button">
+<span>Perlu Tindakan</span>
+<span class="w-4 h-4 rounded-full bg-white text-brand-600 text-[10px] flex items-center justify-center font-bold">5</span>
+</button>
+</div>
+</div>
+<!-- END: FinnovaCutoutTabsHeader -->
+<!-- BEGIN: DualSplitPanelSection -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-5 bg-surface-dark rounded-4xl p-5 md:p-6 text-white" data-purpose="dual-workspace-panel">
+<!-- LEFT COLUMN: Dark Transaction List Panel (5 Cols) -->
+<div class="lg:col-span-5 flex flex-col justify-between">
+<!-- Left Sub-Header -->
+<div class="flex items-center justify-between pb-4 pt-1 border-b border-white/5">
+<div class="flex items-center gap-2">
+<h3 class="text-sm font-bold tracking-wide text-white">Pengajuan &amp; Kas Masuk Terbaru</h3>
+<span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] text-slate-300 font-semibold">5 Berjalan</span>
+</div>
+<div class="flex items-center gap-1">
+<button aria-label="Sortir" class="w-7 h-7 rounded-lg hover:bg-white/10 flex items-center justify-center text-slate-400">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 4h13M3 8h9m-9 4h6m4 0l4-4m0 0l4 4m-4-4v12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<button aria-label="Pilihan Lain" class="w-7 h-7 rounded-lg hover:bg-white/10 flex items-center justify-center text-slate-400">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</div>
+<!-- List Items (Finnova Row Architecture) -->
+<div class="flex flex-col gap-2.5 my-4 custom-scroll max-h-[360px] overflow-y-auto pr-1" data-purpose="transaction-list">
+<!-- Row 1 (Unselected) -->
+<div class="flex items-center justify-between p-3 rounded-2xl bg-[#25243C] hover:bg-surface-darkHover transition cursor-pointer">
+<div class="flex items-center gap-3">
+<img alt="Siti Rahma" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7zj4pZ9gyM1ElNX2lJdi3pFGhzbm3flyN8QnYOe9rf8v_l1TOi22lSyZS5TE1BVItzQJ0EWuG2LVSAbcroQ-tZdIn2-Yfhsf6bGWw2rEeMYbm6alqFylHuRBTNcHr1VAhRfAgkLByeebTksQG_XrEpiR6cbBngKWQQTpXAeGRadZLgtxOndUxFMIBfio7z8Kr1U_DoUA8WsQiMXxEQ9d3iBl2RkYjVln_gwOdvV0">
+<div>
+<p class="text-xs font-bold text-white">#REQ-1001</p>
+<p class="text-[10px] text-slate-400">Hari ini, 09:30</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-1 rounded-full bg-white/5 text-[10px] font-semibold text-slate-300">Menunggu</span>
+<span class="text-xs font-bold text-white num-tabular">Rp 68.750.000</span>
+</div>
+</div>
+<!-- Row 2 (Unselected) -->
+<div class="flex items-center justify-between p-3 rounded-2xl bg-[#25243C] hover:bg-surface-darkHover transition cursor-pointer">
+<div class="flex items-center gap-3">
+<img alt="Budi Santoso" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB52QB-OObuUrm-PeVilc1gvLmffK1kI-ih0p5DNsxEqFI0S1d1foUducSmFQzV0NPWUPd0RoTw8CpjHWNe50AaNkWwAwUl5bFPkrNKstF8pj43KlOcLHegtV8RaSVJcoU9T3KfBQ3PUU6xMVJJ66gU3GaGf75rDQPDaAiqFRF5ABGVw-Ukh77xrQkhY1FdtJH9prw1FHgZL41H-C0j_qY2PkrnHaTlk4_p9HfMH10">
+<div>
+<p class="text-xs font-bold text-white">#REQ-1002</p>
+<p class="text-[10px] text-slate-400">Kemarin, 14:15</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-1 rounded-full bg-white/5 text-[10px] font-semibold text-slate-300">Tercatat</span>
+<span class="text-xs font-bold text-white num-tabular">Rp 21.480.000</span>
+</div>
+</div>
+<!-- Row 3 (ACTIVE SELECTED ROW - Indigo Purple Finnova Style) -->
+<div class="flex items-center justify-between p-3.5 rounded-2xl bg-brand-500 shadow-elevated border border-brand-400/40 cursor-pointer transform scale-[1.01] transition">
+<div class="flex items-center gap-3">
+<img alt="Fajar Nugraha" class="w-9 h-9 rounded-full object-cover ring-2 ring-white/50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJS8y1i6e41q_6P0FXEiOPHqYH2cxYXxKS-Aryqp0aI2cu3zNH_nFnYHxUNnTMMmrd4wvKRrijPIOsDKJNawkk0kBhXbKZVYSjc2UpN_yTNEt97cjxNEmtEum9DfVeyAE9fFtfN9zoHjMNO-MrgL4C_TfAXtv2g47-gMbrHgGKSzR7lXDYU9WR9sOB8LSlmrpTjastK9ZmyII4Lr2giEM52r8CByqb5TsEr-UOfIY">
+<div>
+<p class="text-xs font-black text-white">#REQ-1003</p>
+<p class="text-[10px] text-brand-100 font-medium">Batas Waktu: 5 Hari</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-1 rounded-full bg-white text-[10px] font-bold text-brand-600 shadow-sm">Perlu Validasi</span>
+<span class="text-xs font-black text-white num-tabular">Rp 47.980.000</span>
+</div>
+</div>
+<!-- Row 4 (Unselected) -->
+<div class="flex items-center justify-between p-3 rounded-2xl bg-[#25243C] hover:bg-surface-darkHover transition cursor-pointer">
+<div class="flex items-center gap-3">
+<img alt="Alya Putri" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9GybCOTu1BYv5_9fM1z4iIxTxEw4OLBtXxME3gU2f8CibMwMUMvaxeVk1k9Gdxgk-yME9526e0IUHq-9JYyzX8IhzQX8CclyHkXrf9hENPQgzEGKR4f8tvvbGE-L8cjfQK_9BycLe5Q9MODMknXxYkLD3HfpUWr4ayCsbK_Bv8Jei7ZjfFrWBgD4dN6KfA-8tNP4qydancLbVuUnlApuwD-rrm2zhxI8TyH64asw">
+<div>
+<p class="text-xs font-bold text-white">#REQ-1004</p>
+<p class="text-[10px] text-slate-400">12 Des 2024</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-1 rounded-full bg-white/5 text-[10px] font-semibold text-slate-300">Tercatat</span>
+<span class="text-xs font-bold text-white num-tabular">Rp 55.230.000</span>
+</div>
+</div>
+<!-- Row 5 (Unselected) -->
+<div class="flex items-center justify-between p-3 rounded-2xl bg-[#25243C] hover:bg-surface-darkHover transition cursor-pointer">
+<div class="flex items-center gap-3">
+<img alt="Rizky Pratama" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaEIzym5OBKiKtxYglAnQXcUI8RsTrl2WWtRBjNOmp1UbgwoHqwfjJLfYvXUcazlAi16syyvQtvtvAOEOHWCL9SLljjV9ZZuZkvTOxWDPMqr-Vy_jkJbdAajJPoIN85QI36fAnFHrsUalx2s_7WwRYJAPUQRl1WcNbpcXhZ48uHjVZcGLbbPzdW5KefXl-MTOF14tc3z3scRiA0DtGwMSmrjMXeimw1uAnPqLXwaU">
+<div>
+<p class="text-xs font-bold text-white">#REQ-1005</p>
+<p class="text-[10px] text-slate-400">10 Des 2024</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<span class="px-2.5 py-1 rounded-full bg-white/5 text-[10px] font-semibold text-slate-300">Tercatat</span>
+<span class="text-xs font-bold text-white num-tabular">Rp 6.880.000</span>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-white/5 flex items-center justify-between text-[11px] text-slate-400">
+<span>Menampilkan 5 dari 28 pengajuan</span>
+<a class="text-brand-400 hover:text-brand-100 font-bold transition" href="#semua">Lihat Seluruh Kas →</a>
+</div>
+</div>
+<!-- RIGHT COLUMN: Gradient Purple Focused Detail Canvas (7 Cols) -->
+<div class="lg:col-span-7 bg-gradient-to-br from-[#5A4FE6] via-[#6559EC] to-[#7B71F3] rounded-3xl p-5 md:p-6 flex flex-col justify-between shadow-2xl relative overflow-hidden">
+<!-- Subtle Background Glow -->
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+<div>
+<!-- Top Row Details: Invoice ID, Company, Recipient -->
+<div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-white/15">
+<div>
+<span class="text-[11px] uppercase tracking-wider text-brand-100 font-semibold block">Detail Berkas Pengajuan</span>
+<div class="flex items-center gap-2 mt-0.5">
+<h4 class="text-xl md:text-2xl font-black text-white tracking-tight"># REQ-1003</h4>
+<span class="px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-bold backdrop-blur-md">
+                  Perlu Tindakan
+                </span>
+</div>
+</div>
+<!-- Divisi / Komisi Identifier -->
+<div>
+<span class="text-[11px] uppercase tracking-wider text-brand-100 font-semibold block">Komisi Pemohon</span>
+<div class="flex items-center gap-2 mt-0.5">
+<span class="text-base font-extrabold text-white">BrightWave Tech</span>
+<!-- Mini Logo Wave -->
+<svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"></path></svg>
+</div>
+</div>
+<!-- Pengaju User Profile Card -->
+<div class="flex items-center gap-2.5 bg-black/10 px-3 py-1.5 rounded-2xl border border-white/10">
+<img alt="Fajar Nugraha" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKPaTcvUG1kUzY0JqkmoEK4DvgYTycJZCyfLw5ua_Cubfv04hzyX_rOKFwBRi0MMvF_TUo64kNC5stDnSUe_97244616l5gCnuwJz5k7mHHMV0uaWhRGhhkDtG0S7mO3SWl32n50EtEHXmPLMYl_L7FVQY0YL5OgZbFa1JuVhG1QVCDxP7u2009yDFPzsvJTbzINweSt702XRI8b3JPZSFjordzU9Mv3Hm6FeHWQo">
+<div>
+<p class="text-xs font-bold text-white leading-tight">Fajar Nugraha</p>
+<p class="text-[10px] text-brand-100">Kadiv Media &amp; Kominfo</p>
+</div>
+</div>
+</div>
+<!-- 3 Item Breakdown Cards + 1 Add Card Finnova Glassmorphism Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-5">
+<!-- Breakdown Card 1 -->
+<div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 flex flex-col justify-between hover:bg-white/20 transition cursor-default">
+<div class="flex items-start justify-between">
+<span class="text-sm font-extrabold text-white num-tabular">Rp 15.990.000</span>
+<span class="text-xs text-brand-100 font-bold">↗</span>
+</div>
+<p class="text-[11px] font-medium text-white/80 mt-3">UI/UX &amp; Web Design Portal</p>
+</div>
+<!-- Breakdown Card 2 -->
+<div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 flex flex-col justify-between hover:bg-white/20 transition cursor-default">
+<div class="flex items-start justify-between">
+<span class="text-sm font-extrabold text-white num-tabular">Rp 21.250.000</span>
+<span class="text-xs text-brand-100 font-bold">↗</span>
+</div>
+<p class="text-[11px] font-medium text-white/80 mt-3">Sewa Server Cloud &amp; Hosting</p>
+</div>
+<!-- Breakdown Card 3 -->
+<div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 flex flex-col justify-between hover:bg-white/20 transition cursor-default">
+<div class="flex items-start justify-between">
+<span class="text-sm font-extrabold text-white num-tabular">Rp 10.740.000</span>
+<span class="text-xs text-brand-100 font-bold">↗</span>
+</div>
+<p class="text-[11px] font-medium text-white/80 mt-3">Publikasi, Ads &amp; Launching</p>
+</div>
+<!-- Dashed Add Note/Item Slot -->
+<div class="border-2 border-dashed border-white/30 rounded-2xl p-3.5 flex flex-col items-center justify-center text-center hover:bg-white/10 transition cursor-pointer group">
+<span class="text-lg font-bold text-white leading-none group-hover:scale-125 transition-transform">+</span>
+<span class="text-[11px] font-semibold text-white/80 mt-1">Tambah Pos</span>
+</div>
+</div>
+</div>
+<!-- Bottom Settlement Row with Totals & Approve CTA -->
+<div class="pt-5 border-t border-white/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+<div class="flex items-center gap-6">
+<div>
+<span class="text-[10px] text-white/70 uppercase font-semibold block">Total Pengajuan</span>
+<span class="text-base md:text-lg font-black text-white num-tabular">Rp 47.980.000</span>
+</div>
+<div class="border-l border-white/20 pl-6">
+<span class="text-[10px] text-white/70 uppercase font-semibold block">Kas Setelah Pencairan</span>
+<span class="text-base md:text-lg font-black text-brand-100 num-tabular">Rp 138.560.000</span>
+</div>
+</div>
+<!-- Action Pod (Share, Schedule, Primary White Pill CTA) -->
+<div class="flex items-center gap-2 self-stretch sm:self-auto justify-end">
+<!-- Link File Attachment -->
+<button aria-label="Lampiran LPJ &amp; Berkas" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white backdrop-blur-md transition">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<!-- Calendar Schedule -->
+<button aria-label="Jadwalkan Pencairan" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center text-white backdrop-blur-md transition">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<!-- Big Finnova White Pill Button -->
+<button class="px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 text-slate-900 font-extrabold text-xs shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5" type="button">
+              Setujui &amp; Teruskan
+            </button>
+</div>
+</div>
+</div>
+<!-- END: RIGHT COLUMN -->
+</section>
+<!-- END: DualSplitPanelSection -->
+</main>
+<!-- END: MainDashboardContainer -->
+
+
+
+
+</body></html>

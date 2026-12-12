@@ -1,0 +1,599 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>SIKAS Ormawa - Laporan Kas &amp; Akuntabilitas</title>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              purple: '#5B4FE9',
+              dark: '#1C1B2E',
+              navy: '#121124',
+              softBg: '#EEF0F7',
+              gradientStart: '#5446E7',
+              gradientEnd: '#6C63FF',
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            'card-soft': '0 20px 45px -15px rgba(28, 27, 46, 0.07)',
+            'card-hover': '0 25px 50px -12px rgba(91, 79, 233, 0.15)',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-rules">
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #EEF0F7;
+      color: #1C1B2E;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen py-6 px-3 sm:px-6 md:px-8 flex justify-center items-center">
+<!-- BEGIN: MainContainer -->
+<!-- Wadah utama bersudut membulat 32px sesuai referensi visual Finnova -->
+<div class="w-full max-w-[1440px] bg-white rounded-[32px] shadow-card-soft p-5 md:p-8 border border-white/80 overflow-hidden" data-purpose="app-shell">
+<!-- BEGIN: TopHeaderNavigation -->
+<header class="flex flex-col lg:flex-row items-center justify-between gap-5 mb-8">
+  <!-- Brand & Organization Title -->
+  <div class="flex items-center gap-3.5 w-full lg:w-auto justify-between lg:justify-start">
+    <div class="flex items-center gap-3">
+      <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRqHlBGjNJCCwBD-uNBEB_Bf99ao_aeBwFIvmp4zXujH-sU-5a6zKUJx_K5cH6ClXS3R0sS9BlSvoNZLrzwkq4BfZWBlWeQ-LTAyJeKf7vYsqNBm4nG7Ujh5e6OprvvdilWPoma_56_xzf67Y_FK6MDYppKoYeaZoGQLW0KgMrI72S3JGRZdl3_BjwF09HQaYK9xNjuKHxnzhwfDJWXlv5JH6KDdHhQhuEe63qoqRb-x7KkxBJGaXj" alt="SIKAS Ormawa Logo" class="h-10 w-auto object-contain">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-extrabold text-xl tracking-tight text-brand-dark">SIKAS <span class="text-brand-purple">ORMAWA</span></span>
+          <span class="bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-full text-[11px] font-bold border border-slate-200/80">80</span>
+        </div>
+        <p class="text-[11px] text-slate-400 font-medium leading-tight mt-0.5">Kas Transparan, Organisasi Tepercaya</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Capsule Tabs -->
+  <nav class="bg-brand-dark px-2 py-1.5 rounded-full flex items-center gap-1 shadow-lg text-xs font-medium text-slate-300 overflow-x-auto max-w-full" data-purpose="primary-navbar">
+    <a class="px-4 py-1.5 rounded-full hover:text-white transition whitespace-nowrap" href="#ikhtisar">Ikhtisar</a>
+    <a class="px-4 py-1.5 rounded-full hover:text-white transition whitespace-nowrap" href="#estimates">Estimates</a>
+    <a class="px-4 py-1.5 rounded-full hover:text-white transition whitespace-nowrap" href="#permintaan">Permintaan</a>
+    <a class="px-4 py-1.5 rounded-full hover:text-white transition whitespace-nowrap" href="#mutasi">Mutasi Kas</a>
+    <a class="bg-brand-purple text-white px-4 py-1.5 rounded-full font-semibold shadow-sm flex items-center gap-1.5 whitespace-nowrap" href="#laporan">
+      <span>+ Laporan</span>
+    </a>
+    <a class="px-4 py-1.5 rounded-full hover:text-white transition whitespace-nowrap" href="#checkouts">Checkouts</a>
+  </nav>
+
+  <!-- Utility Icons & User Profile Nadia Safitri -->
+  <div class="flex items-center gap-2 w-full lg:w-auto justify-end">
+    <button class="w-10 h-10 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-500 hover:text-brand-purple hover:bg-slate-50 transition" title="Dokumen / Invoice">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-text" aria-hidden="true" class="lucide lucide-file-text w-4 h-4"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+    </button>
+    <button class="w-10 h-10 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-500 hover:text-brand-purple hover:bg-slate-50 transition" title="Saldo / Kas">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="receipt" aria-hidden="true" class="lucide lucide-receipt w-4 h-4"><path d="M12 17V7"></path><path d="M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"></path><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"></path></svg>
+    </button>
+    <button class="w-10 h-10 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-500 hover:text-brand-purple hover:bg-slate-50 transition" title="Kalender Periode">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar" aria-hidden="true" class="lucide lucide-calendar w-4 h-4"><path d="M8 2v3"></path><path d="M16 2v3"></path><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path></svg>
+    </button>
+    <button class="w-10 h-10 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-500 hover:text-brand-purple hover:bg-slate-50 transition" title="Sinkronisasi">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="history" aria-hidden="true" class="lucide lucide-history w-4 h-4"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
+    </button>
+    <button class="w-10 h-10 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-500 hover:text-brand-purple hover:bg-slate-50 transition relative" title="Notifikasi">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="bell" aria-hidden="true" class="lucide lucide-bell w-4 h-4"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg>
+      <span class="w-2 h-2 bg-rose-500 rounded-full absolute top-2 right-2 border border-white"></span>
+    </button>
+    <button class="w-10 h-10 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center text-slate-500 hover:text-brand-purple hover:bg-slate-50 transition" title="Pengaturan">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="settings" aria-hidden="true" class="lucide lucide-settings w-4 h-4"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg>
+    </button>
+    <!-- Avatar Nadia Safitri (Bendahara) -->
+    <div class="flex items-center pl-1">
+      <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-400 p-0.5 border border-slate-200 shadow-sm cursor-pointer" title="Nadia Safitri (Bendahara)">
+        <div class="w-full h-full rounded-full bg-slate-100 flex items-center justify-center text-brand-purple font-bold text-xs">
+          NS
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- END: TopHeaderNavigation -->
+<!-- BEGIN: TitleBar -->
+<div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-7">
+<div class="flex items-center gap-4">
+<!-- Back Circular Button -->
+<button class="w-11 h-11 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-200 transition" title="Kembali ke Dasbor">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-left" aria-hidden="true" class="lucide lucide-arrow-left w-5 h-5"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+</button>
+<div>
+<h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-brand-dark">Laporan Kas Periode</h1>
+<p class="text-xs sm:text-sm text-slate-500 font-medium">Rekapitulasi resmi posisi kas, transparansi audit permohonan dana, dan pengesahan digital.</p>
+</div>
+</div>
+<div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+<button class="w-11 h-11 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-700 hover:bg-slate-100 transition" title="Preferensi Filter">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sliders-horizontal" aria-hidden="true" class="lucide lucide-sliders-horizontal w-5 h-5"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></svg>
+</button>
+<button class="bg-brand-purple hover:bg-indigo-600 text-white px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-brand-purple/25 transition">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-down" aria-hidden="true" class="lucide lucide-file-down w-4 h-4"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M12 18v-6"></path><path d="m9 15 3 3 3-3"></path></svg>
+<span>+ Unduh Laporan Resmi (PDF/Excel)</span>
+</button>
+</div>
+</div>
+<!-- END: TitleBar -->
+<!-- BEGIN: MetricCardsGrid -->
+<!-- 4 Baris Kartu Metrik Finnova: Rounded-24, latar putih, detail visual grafik & saldo -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-8">
+<!-- Card 1: Saldo Awal Periode -->
+<article class="bg-white rounded-[24px] border border-slate-200/80 p-5 flex flex-col justify-between shadow-sm hover:shadow-card-hover transition" data-purpose="metric-card-1">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-semibold text-slate-500">Saldo Awal Periode (1 Nov)</span>
+<span class="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center text-slate-400">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="info" aria-hidden="true" class="lucide lucide-info w-3 h-3"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+</span>
+</div>
+<div class="text-2xl sm:text-3xl font-extrabold text-brand-dark tabular-nums tracking-tight">
+            Rp 20.000.000
+          </div>
+<div class="flex items-center gap-1.5 mt-2 text-[11px] font-semibold text-emerald-600">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-check" aria-hidden="true" class="lucide lucide-shield-check w-3.5 h-3.5"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+<span>Tercatat di awal pembukuan resmi</span>
+</div>
+</div>
+<!-- Visual Ilustrasi Dokumen Resmi Finnova-styled -->
+<div class="mt-6 pt-3 border-t border-slate-100 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-12 h-10 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center text-brand-purple">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="stamp" aria-hidden="true" class="lucide lucide-stamp w-5 h-5"><path d="M14 13V8.5C14 7 15 7 15 5a3 3 0 0 0-6 0c0 2 1 2 1 3.5V13"></path><path d="M20 15.5a2.5 2.5 0 0 0-2.5-2.5h-11A2.5 2.5 0 0 0 4 15.5V17a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1z"></path><path d="M5 22h14"></path></svg>
+</div>
+<div>
+<p class="text-xs font-bold text-brand-dark">Arsip LPJ Ganjil</p>
+<p class="text-[10px] text-slate-400">Dokumen stempel basah digital</p>
+</div>
+</div>
+<span class="text-[10px] font-bold text-brand-purple bg-purple-50 px-2 py-1 rounded-md">BR-01</span>
+</div>
+</article>
+<!-- Card 2: Total Pemasukan -->
+<article class="bg-white rounded-[24px] border border-slate-200/80 p-5 flex flex-col justify-between shadow-sm hover:shadow-card-hover transition" data-purpose="metric-card-2">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-semibold text-slate-500">Total Pemasukan Kas</span>
+<span class="w-7 h-7 rounded-xl bg-indigo-50 text-brand-purple flex items-center justify-center">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-down-left" aria-hidden="true" class="lucide lucide-arrow-down-left w-4 h-4"><path d="M17 7 7 17"></path><path d="M17 17H7V7"></path></svg>
+</span>
+</div>
+<div class="text-2xl sm:text-3xl font-extrabold text-brand-dark tabular-nums tracking-tight">
+            +Rp 8.500.000
+          </div>
+<div class="flex items-center gap-1 mt-2 text-[11px] font-semibold text-brand-purple">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trending-up" aria-hidden="true" class="lucide lucide-trending-up w-3.5 h-3.5"><path d="M16 7h6v6"></path><path d="m22 7-8.5 8.5-5-5L2 17"></path></svg>
+<span>8 Transaksi Kas Masuk Valid</span>
+</div>
+</div>
+<!-- Mini Bar Chart (Pemasukan Bulanan) -->
+<div class="mt-4 pt-3 flex items-end justify-between h-14 px-2">
+<div class="flex flex-col items-center gap-1.5">
+<div class="w-4 bg-indigo-100 rounded-t h-4"></div>
+<span class="text-[9px] text-slate-400 font-medium">Jul</span>
+</div>
+<div class="flex flex-col items-center gap-1.5">
+<div class="w-4 bg-indigo-100 rounded-t h-6"></div>
+<span class="text-[9px] text-slate-400 font-medium">Agu</span>
+</div>
+<div class="flex flex-col items-center gap-1.5">
+<div class="w-4 bg-indigo-200 rounded-t h-8"></div>
+<span class="text-[9px] text-slate-400 font-medium">Sep</span>
+</div>
+<div class="flex flex-col items-center gap-1.5">
+<div class="w-4 bg-indigo-300 rounded-t h-7"></div>
+<span class="text-[9px] text-slate-400 font-medium">Okt</span>
+</div>
+<div class="flex flex-col items-center gap-1.5">
+<div class="w-4 bg-brand-purple rounded-t h-10"></div>
+<span class="text-[9px] text-slate-400 font-medium">Nov</span>
+</div>
+<div class="flex flex-col items-center gap-1.5">
+<div class="w-4 bg-brand-purple rounded-t h-12 shadow-sm shadow-brand-purple/50"></div>
+<span class="text-[9px] text-brand-purple font-bold">Des</span>
+</div>
+</div>
+</article>
+<!-- Card 3: Total Pengeluaran -->
+<article class="bg-white rounded-[24px] border border-slate-200/80 p-5 flex flex-col justify-between shadow-sm hover:shadow-card-hover transition" data-purpose="metric-card-3">
+<div>
+<div class="flex items-center justify-between mb-3">
+<span class="text-xs font-semibold text-slate-500">Total Pengeluaran Realisasi</span>
+<span class="w-7 h-7 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="clock" aria-hidden="true" class="lucide lucide-clock w-4 h-4"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+</span>
+</div>
+<div class="text-2xl sm:text-3xl font-extrabold text-brand-dark tabular-nums tracking-tight">
+            -Rp 3.650.000
+          </div>
+<div class="flex items-center gap-1 mt-2 text-[11px] font-semibold text-emerald-600">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-down" aria-hidden="true" class="lucide lucide-arrow-down w-3.5 h-3.5"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>
+<span>4 Pencairan Program Kerja Sah</span>
+</div>
+</div>
+<!-- Trend Curve SIKAS (Pengeluaran Terkendali) -->
+<div class="mt-4 pt-2">
+<svg class="w-full h-12 stroke-brand-purple fill-none" viewBox="0 0 160 40">
+<path d="M 0 35 Q 30 30, 50 25 T 90 20 T 120 12 T 160 8" stroke-linecap="round" stroke-width="2.5"></path>
+<circle class="fill-white stroke-brand-purple" cx="50" cy="25" r="3" stroke-width="2"></circle>
+<circle class="fill-white stroke-brand-purple" cx="90" cy="20" r="3" stroke-width="2"></circle>
+<circle class="fill-white stroke-brand-purple" cx="120" cy="12" r="3" stroke-width="2"></circle>
+<circle class="fill-brand-purple" cx="160" cy="8" r="4"></circle>
+</svg>
+<div class="flex justify-between text-[10px] text-slate-400 font-medium px-1 mt-1">
+<span>Efisiensi Anggaran</span>
+<span class="text-brand-purple font-semibold">92.4% Serapan</span>
+</div>
+</div>
+</article>
+<!-- Card 4: Saldo Akhir Tersedia & Tab Rekening -->
+<article class="bg-white rounded-[24px] border border-slate-200/80 p-5 flex flex-col justify-between shadow-sm hover:shadow-card-hover transition" data-purpose="metric-card-4">
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-semibold text-slate-500">Saldo Akhir Tersedia</span>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">Audit Klir</span>
+</div>
+</div>
+<div class="text-2xl sm:text-3xl font-extrabold text-brand-dark tabular-nums tracking-tight">
+            Rp 24.850.000
+          </div>
+</div>
+<!-- Rekening Bank Selector Pod Finnova -->
+<div class="mt-4">
+<div class="grid grid-cols-3 gap-1.5 bg-slate-50 p-1.5 rounded-xl text-center mb-3">
+<div class="py-1 px-1 rounded-lg text-[10px] text-slate-500 font-semibold cursor-pointer hover:bg-slate-200/60 transition">
+<span class="block text-[9px] text-slate-400">•••• 4242</span>
+              Mandiri
+            </div>
+<!-- Rekening Aktif BNI Kas -->
+<div class="py-1 px-1 rounded-lg text-[10px] bg-brand-purple text-white font-bold shadow-sm cursor-pointer">
+<span class="block text-[9px] text-indigo-200">•••• 6789</span>
+              BNI Kas
+            </div>
+<div class="py-1 px-1 rounded-lg text-[10px] text-slate-500 font-semibold cursor-pointer hover:bg-slate-200/60 transition">
+<span class="block text-[9px] text-slate-400">•••• 1234</span>
+              Kas Tunai
+            </div>
+</div>
+<button class="w-full bg-brand-dark hover:bg-black text-white text-xs font-bold py-2 rounded-full flex items-center justify-center gap-1.5 transition">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="badge-check" aria-hidden="true" class="lucide lucide-badge-check w-3.5 h-3.5 text-emerald-400"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m16 9-5.5 5.5L8 12"></path></svg>
+<span>Validasi Audit Periode</span>
+</button>
+</div>
+</article>
+</section>
+<!-- END: MetricCardsGrid -->
+<!-- BEGIN: FilterBarAndCutoutPods -->
+<!-- Filter bar bergaya Finnova lengkap dengan chip filter dan seamless pod switcher -->
+<div class="space-y-4 mb-4">
+<div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+<div class="flex flex-wrap items-center gap-2">
+<!-- Active filters counter -->
+<div class="bg-brand-dark text-white px-3 py-2 rounded-full font-bold flex items-center gap-2">
+<span>Filter aktif</span>
+<span class="w-4 h-4 bg-brand-purple text-white rounded-full flex items-center justify-center text-[10px]">3</span>
+</div>
+<!-- Periode Dropdown -->
+<div class="bg-slate-50 border border-slate-200 text-slate-700 px-3.5 py-2 rounded-full font-semibold flex items-center gap-2 hover:bg-slate-100 cursor-pointer">
+<span>Semester Ganjil 2024</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down w-3.5 h-3.5 text-slate-400"><path d="m6 9 6 6 6-6"></path></svg>
+</div>
+<!-- Status Dropdown -->
+<div class="bg-slate-50 border border-slate-200 text-slate-700 px-3.5 py-2 rounded-full font-semibold flex items-center gap-2 hover:bg-slate-100 cursor-pointer">
+<span>Terverifikasi Digital</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-down" aria-hidden="true" class="lucide lucide-chevron-down w-3.5 h-3.5 text-slate-400"><path d="m6 9 6 6 6-6"></path></svg>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+<!-- Tanggal Range Filter -->
+<div class="flex items-center gap-2 bg-slate-50 border border-slate-200 px-3.5 py-2 rounded-full text-slate-600 font-medium">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar-range" aria-hidden="true" class="lucide lucide-calendar-range w-3.5 h-3.5 text-brand-purple"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M16 2v3"></path><path d="M3 9h18"></path><path d="M8 2v3"></path><path d="M17 13h-6"></path><path d="M13 17H7"></path><path d="M7 13h.01"></path><path d="M17 17h.01"></path></svg>
+<span>01 Nov 2024 - 31 Des 2024</span>
+</div>
+<!-- Search Box -->
+<div class="relative flex-1 sm:w-64">
+<input class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-full text-xs placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-purple focus:border-transparent" placeholder="Cari rincian akun / no. bukti..." type="text">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="search" aria-hidden="true" class="lucide lucide-search w-4 h-4 text-slate-400 absolute left-3 top-2.5"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+</div>
+</div>
+</div>
+<!-- Cut-out Pod Tab Switcher Finnova (Tepat menempel di atas Dark & Gradient Panel) -->
+<div class="flex items-center justify-center sm:justify-start gap-1 pt-2">
+<button class="px-5 py-2 text-xs font-semibold text-slate-500 hover:text-brand-dark transition rounded-full">
+          Ringkasan Eksekutif
+        </button>
+<button class="px-5 py-2 text-xs font-semibold text-slate-500 hover:text-brand-dark transition rounded-full flex items-center gap-1.5">
+<span>Rincian Buku Kas</span>
+<span class="px-1.5 py-0.2 bg-slate-200 text-slate-700 rounded-full text-[10px]">12</span>
+</button>
+<button class="bg-brand-purple text-white px-5 py-2 rounded-full text-xs font-bold shadow-md shadow-brand-purple/30 flex items-center gap-2">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="award" aria-hidden="true" class="lucide lucide-award w-3.5 h-3.5"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg>
+<span>Lembar Pengesahan (Resmi)</span>
+<span class="w-4 h-4 bg-white/20 rounded-full flex items-center justify-center text-[10px]">✓</span>
+</button>
+</div>
+</div>
+<!-- END: FilterBarAndCutoutPods -->
+<!-- BEGIN: SplitDualPanelFinnova -->
+<!-- Dua panel terpisah: Kiri Gelap (#1C1B2E), Kanan Gradien Ungu (#5446E7 ke #6C63FF) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+<!-- Panel Kiri: Rincian Buku Kas Transaksi (Gelap #1C1B2E) -->
+<section class="lg:col-span-5 bg-brand-dark text-white rounded-[28px] p-5 sm:p-6 flex flex-col justify-between shadow-xl" data-purpose="dark-transaction-panel">
+<div>
+<!-- Panel Header -->
+<div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-brand-purple"></span>
+<h2 class="text-sm font-bold tracking-wide">Rincian Transaksi Buku Kas</h2>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 transition" title="Export tabel">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="table" aria-hidden="true" class="lucide lucide-table w-4 h-4"><path d="M12 3v18"></path><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M3 15h18"></path></svg>
+</button>
+<button class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 transition">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="more-horizontal" aria-hidden="true" class="lucide lucide-more-horizontal w-4 h-4"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+</button>
+</div>
+</div>
+<!-- Transaction List -->
+<div class="space-y-2.5 custom-scrollbar max-h-[380px] overflow-y-auto pr-1">
+<!-- Row 1: Biasa -->
+<div class="p-3 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/5 flex items-center justify-between transition cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center text-xs font-bold">
+                  22 D
+                </div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-white">#TRX-2024-1205</span>
+<span class="text-[9px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full">Konsumsi</span>
+</div>
+<p class="text-[11px] text-slate-400">Catering Konsumsi Seminar</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-xs font-bold text-rose-400 tabular-nums">-Rp 1.850.000</span>
+<span class="block text-[10px] text-slate-500">22 Des 2024</span>
+</div>
+</div>
+<!-- Row 2: AKTIF / HIGHLIGHTED (Finnova Ungu Solid #5B4FE9) -->
+<div class="p-3.5 rounded-2xl bg-brand-purple text-white shadow-lg shadow-brand-purple/40 border border-indigo-400/40 flex items-center justify-between transition cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-white text-brand-purple flex items-center justify-center text-xs font-extrabold shadow-sm">
+                  15 D
+                </div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-extrabold text-white tracking-wide">#TRX-2024-1204</span>
+<span class="text-[9px] bg-white/20 text-white font-bold px-2 py-0.5 rounded-full">Sponsorship</span>
+</div>
+<p class="text-[11px] text-indigo-100 font-medium">Sponsorship PT Telkom (KAS MASUK)</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-xs font-black text-white tabular-nums">+Rp 5.000.000</span>
+<span class="block text-[10px] text-indigo-200 font-semibold">Tervalidasi (#REQ-1082)</span>
+</div>
+</div>
+<!-- Row 3: Biasa -->
+<div class="p-3 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/5 flex items-center justify-between transition cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center text-xs font-bold">
+                  04 D
+                </div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-white">#TRX-2024-1203</span>
+<span class="text-[9px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full">Publikasi</span>
+</div>
+<p class="text-[11px] text-slate-400">Pencetakan Backdrop &amp; Banner</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-xs font-bold text-rose-400 tabular-nums">-Rp 800.000</span>
+<span class="block text-[10px] text-slate-500">04 Des 2024</span>
+</div>
+</div>
+<!-- Row 4: Biasa -->
+<div class="p-3 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/5 flex items-center justify-between transition cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center text-xs font-bold">
+                  28 N
+                </div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-white">#TRX-2024-1128</span>
+<span class="text-[9px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full">Iuran Kas</span>
+</div>
+<p class="text-[11px] text-slate-400">Iuran Kas Bulanan 140 Anggota</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-xs font-bold text-emerald-400 tabular-nums">+Rp 3.500.000</span>
+<span class="block text-[10px] text-slate-500">28 Nov 2024</span>
+</div>
+</div>
+<!-- Row 5: Biasa -->
+<div class="p-3 rounded-2xl bg-white/[0.03] hover:bg-white/[0.07] border border-white/5 flex items-center justify-between transition cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center text-xs font-bold">
+                  18 N
+                </div>
+<div>
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-white">#TRX-2024-1118</span>
+<span class="text-[9px] bg-slate-800 text-slate-300 px-2 py-0.5 rounded-full">Operasional</span>
+</div>
+<p class="text-[11px] text-slate-400">Sewa Zoom Pro &amp; Hosting Ormawa</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-xs font-bold text-rose-400 tabular-nums">-Rp 1.000.000</span>
+<span class="block text-[10px] text-slate-500">18 Nov 2024</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Ringkasan Singkat Bawah Panel Gelap -->
+<div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+<div class="flex items-center gap-2">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="database" aria-hidden="true" class="lucide lucide-database w-3.5 h-3.5 text-brand-purple"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg>
+<span>Sinkronisasi Pembukuan Terkini</span>
+</div>
+<span class="text-slate-200 font-semibold">12 Entri Terdata</span>
+</div>
+</section>
+<!-- Panel Kanan: Lembar Akuntabilitas & Verifikasi Sah (Ungu Gradien) -->
+<section class="lg:col-span-7 bg-gradient-to-br from-brand-gradientStart to-brand-gradientEnd text-white rounded-[28px] p-6 sm:p-7 flex flex-col justify-between shadow-2xl relative overflow-hidden" data-purpose="gradient-audit-panel">
+<!-- Background Decorative Subtle Glow -->
+<div class="absolute -right-20 -top-20 w-72 h-72 bg-white/10 rounded-full blur-3xl pointer-events-none"></div>
+<div>
+<!-- Panel Header: Nama Organisasi & Verifikasi SHA-256 -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-5 border-b border-white/20">
+<div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-extrabold uppercase tracking-widest text-indigo-200 bg-white/10 px-2.5 py-0.5 rounded-full">
+                  Dokumen Akuntabilitas Publik
+                </span>
+<span class="text-[10px] font-bold text-emerald-300 bg-emerald-950/30 px-2 py-0.5 rounded-full border border-emerald-400/30 flex items-center gap-1">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-check" aria-hidden="true" class="lucide lucide-shield-check w-3 h-3"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                  SHA-256 Valid
+                </span>
+</div>
+<h2 class="text-xl sm:text-2xl font-black tracking-tight mt-1">HMTI - Telkom University</h2>
+<p class="text-xs text-indigo-100 font-medium">Periode Kepengurusan 2024/2025 • Lembar Audit Kas Digital</p>
+</div>
+<!-- Cap Kampus & ID Dokumen Finnova Style -->
+<div class="flex items-center gap-2 bg-white/10 backdrop-blur-md px-3.5 py-2 rounded-2xl border border-white/20 self-start sm:self-auto">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="badge-percent" aria-hidden="true" class="lucide lucide-badge-percent w-6 h-6 text-indigo-200"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"></path><path d="m15 9-6 6"></path><path d="M9 9h.01"></path><path d="M15 15h.01"></path></svg>
+<div class="text-left">
+<div class="text-[10px] text-indigo-200 font-bold leading-tight">NOMOR SERI AUDIT</div>
+<div class="text-xs font-mono font-bold tracking-wider">#AUD-2024-HMTI-99</div>
+</div>
+</div>
+</div>
+<!-- 3 Glassmorphism Cards: Checksum, Rekonsiliasi, dan Tanda Tangan Digital -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 mb-6">
+<!-- Glass Card 1: Checksum Keaslian -->
+<div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 flex flex-col justify-between">
+<div>
+<span class="text-[10px] font-semibold text-indigo-200 uppercase tracking-wider block mb-1">Integritas Data (BR-09)</span>
+<div class="text-xs font-mono font-bold break-all text-white bg-black/20 p-2 rounded-xl border border-white/10">
+                  e8a4...7b9c:valid
+                </div>
+</div>
+<p class="text-[10px] text-indigo-100 mt-2 flex items-center gap-1">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="lock" aria-hidden="true" class="lucide lucide-lock w-3 h-3"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                Tak dapat dimanipulasi
+              </p>
+</div>
+<!-- Glass Card 2: Rekonsiliasi Saldo -->
+<div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 flex flex-col justify-between">
+<div>
+<span class="text-[10px] font-semibold text-indigo-200 uppercase tracking-wider block mb-1">Formula Kas (BR-08)</span>
+<div class="text-xs font-bold text-white leading-relaxed">
+                  20.0M + 8.5M - 3.65M
+                </div>
+<div class="text-sm font-black text-emerald-300 mt-1 tabular-nums">
+                  = Rp 24.850.000
+                </div>
+</div>
+<span class="text-[10px] font-semibold text-emerald-200 bg-emerald-500/20 px-2 py-0.5 rounded-full inline-block mt-2 self-start">
+                Status Klir 100%
+              </span>
+</div>
+<!-- Glass Card 3: Tanda Tangan Digital Pejabat Ormawa -->
+<div class="bg-white/15 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 flex flex-col justify-between">
+<div>
+<span class="text-[10px] font-semibold text-indigo-200 uppercase tracking-wider block mb-1">Pengesahan Resmi</span>
+<div class="flex items-center gap-2 mt-1">
+<div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center font-bold text-xs">
+                    NS
+                  </div>
+<div>
+<p class="text-xs font-extrabold leading-tight">Nadia Safitri</p>
+<p class="text-[10px] text-indigo-200">Bendahara (1202210045)</p>
+</div>
+</div>
+</div>
+<div class="mt-2 pt-2 border-t border-white/10 flex items-center justify-between text-[10px] text-indigo-200">
+<span>Ketum: M. Fathur</span>
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check-check" aria-hidden="true" class="lucide lucide-check-check w-3.5 h-3.5 text-emerald-300"><path d="M18 6 7 17l-5-5"></path><path d="m22 10-7.5 7.5L13 16"></path></svg>
+</div>
+</div>
+</div>
+</div>
+<!-- Baris Bawah: Metadata Waktu, Saldo Bersih, & Tombol Aksi Kapsul Putih Finnova -->
+<div class="pt-4 border-t border-white/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+<div class="space-y-0.5">
+<div class="flex items-center gap-2">
+<span class="text-xs font-bold text-white">Sah &amp; Terbuka untuk Publik</span>
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+</div>
+<p class="text-[11px] text-indigo-200">Waktu Pembukuan Terkunci: 31 Des 2024, 23:59 WIB</p>
+</div>
+<div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
+<!-- Tombol Bagikan Link Audit Publik -->
+<button class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center text-white transition" title="Bagikan Tautan Transparansi">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="share-2" aria-hidden="true" class="lucide lucide-share-2 w-4 h-4"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line></svg>
+</button>
+<button class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center text-white transition" title="Riwayat Versi Laporan">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="history" aria-hidden="true" class="lucide lucide-history w-4 h-4"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>
+</button>
+<!-- White Pill Action Button Identik Finnova ("Payout now" style) -->
+<button class="bg-white hover:bg-slate-100 text-brand-dark px-5 py-2.5 rounded-full font-extrabold text-xs sm:text-sm shadow-xl transition flex items-center gap-2 whitespace-nowrap">
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" aria-hidden="true" class="lucide lucide-download w-4 h-4 text-brand-purple"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg>
+<span>Unduh Dokumen Bertanda Tangan</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+<!-- END: SplitDualPanelFinnova -->
+</div>
+<!-- END: MainContainer -->
+<!-- BEGIN: LucideIconsInitScript -->
+<script data-purpose="icon-initializer">
+    // Menginisialisasi ikon Lucide di seluruh dokumen
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+      }
+    });
+  </script>
+<!-- END: LucideIconsInitScript -->
+
+
+
+
+
+
+</body></html>
