@@ -31,11 +31,11 @@ Tombol peran pada login hanya mengisi formulir. Masuk tetap memeriksa kredensial
 - Pengajuan, draf, pengajuan ulang setelah ditolak, lampiran RAB, dan riwayat keputusan.
 - Plafon **Rp1.000.000**. Nilai di atas plafon perlu persetujuan Ketua lalu validasi Pembina. Tepat pada plafon cukup Ketua.
 - Penolakan wajib catatan. Keputusan menyimpan nama, identitas, waktu, dan catatan.
-- Pemasukan wajib kategori dan bukti. Pengeluaran wajib terkait permintaan layak cair, nominal penuh sesuai permintaan, saldo cukup, dan maksimal sekali pencairan.
+- Pemasukan wajib kategori dan bukti. Pengeluaran wajib terkait permintaan layak cair, nominal diisi Bendahara dan harus sama dengan nominal permintaan, saldo cukup, dan maksimal sekali pencairan.
 - Saldo dihitung dari seluruh mutasi; saldo awal demo juga dicatat sebagai transaksi pemasukan.
 - PDF/JPG/PNG maksimal **5 MB**, pemeriksaan ekstensi, MIME, dan tanda awal berkas. Lampiran tersimpan dan dapat diunduh setelah muat ulang.
 - Notifikasi sesuai penerima, penanda belum dibaca, dan tautan ke permintaan.
-- Laporan rentang tanggal, saldo awal/akhir, mutasi, grafik, CSV untuk Excel, dan cetak/simpan PDF melalui dialog cetak browser.
+- Laporan rentang tanggal, saldo awal/akhir, mutasi, grafik, riwayat permintaan dana per periode sesuai hak akses, CSV untuk Excel (memuat riwayat permintaan), dan cetak/simpan PDF melalui dialog cetak browser.
 - Kelola kategori dan Anggota: tambah, ubah, nonaktifkan/aktifkan. Data tidak dihapus. Jenis kategori yang sudah dipakai tidak dapat diganti.
 - IndexedDB menyimpan data dan Blob secara atomik. Perubahan antartab pada origin yang sama disinkronkan melalui BroadcastChannel; formulir lama tetap diperiksa terhadap data terkini sebelum disimpan.
 - Dialog native dengan fokus terkurung dan Escape, label formulir, galat, keadaan kosong/memuat, tampilan mobile, dan pengurangan gerak.
@@ -57,4 +57,4 @@ Sebelum produksi: pindahkan autentikasi, otorisasi, audit, validasi unggahan, da
 - `scripts/self-check.mjs`: pengujian aturan bisnis tanpa framework tambahan.
 - `artifacts/`: hasil tangkapan layar sebelum/sesudah dan catatan verifikasi.
 
-`npm run check` mencakup kredensial, pembatasan peran, draf/ajukan ulang, batas plafon, validasi Pembina, saldo kurang, pencairan ganda, kategori, anggota, notifikasi, laporan, CSV, dan berkas invalid.
+`npm run check` mencakup kredensial, pembatasan peran, draf/ajukan ulang, batas plafon, validasi Pembina, saldo kurang, pencairan ganda, kategori, anggota, notifikasi, laporan, riwayat permintaan per periode, CSV, dan berkas invalid.

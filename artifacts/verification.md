@@ -1,5 +1,14 @@
 # Verifikasi SIKAS Ormawa
 
+## Penyelarasan dengan laporan UAS (29 Desember 2026)
+
+Perubahan: laporan kas memuat riwayat permintaan dana per periode sesuai hak akses (`requestHistory` di `src/domain.js`), CSV memuat bagian riwayat permintaan, dan nominal pengeluaran pada formulir transaksi kas diisi Bendahara lalu wajib sama dengan nominal permintaan (UC-06).
+
+- PASS domain dan build: `npm run check` dan `npm run build` berhasil setelah perubahan. Pemeriksaan baru mencakup riwayat permintaan per periode, pengecualian draf bagi pengelola, pembatasan riwayat milik Anggota, dan penolakan rentang tanggal terbalik.
+- PASS CSV: `csvReport` dengan peran menghasilkan bagian "Riwayat permintaan dana"; tanpa peran, bagian tersebut tidak ditulis.
+- PASS tampilan: halaman Laporan Kas peran Bendahara pada server Vite lokal menampilkan kartu "Riwayat Permintaan Dana" berisi 6 pengajuan periode berjalan beserta pengaju, status, dan nominal, setelah "Rincian Mutasi Kas".
+- Batas: pemeriksaan tampilan hanya pada peramban Chromium lokal; unduhan CSV dan dialog cetak tidak diuji ulang.
+
 ## Pembaruan sidebar dan kepadatan (10 Desember 2026)
 
 - PASS build dan domain: `npm run build`, `npm run check` dijalankan ulang setelah perubahan; domain/penyimpanan tidak diubah.

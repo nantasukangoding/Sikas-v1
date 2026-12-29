@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { reactive } from 'vue'
-import { createSeed, DEMO_PASSWORD, authenticate, balance, LIMIT, canRead, canDecide, saveRequest, decideRequest, recordTransaction, saveCategory, saveMember, hashPassword, toggleMaster, readNotifications, report, csvReport, readFile } from '../src/domain.js'
+import { createSeed, DEMO_PASSWORD, authenticate, balance, LIMIT, canRead, canDecide, saveRequest, decideRequest, recordTransaction, saveCategory, saveMember, hashPassword, toggleMaster, readNotifications, report, requestHistory, csvReport, readFile } from '../src/domain.js'
 
 const state = await createSeed()
 const original = structuredClone(state)
@@ -67,6 +67,18 @@ assert.throws(() => report(state, '2026-02-01', '2026-01-01'), /Tanggal awal/)
 state.transactions[0].title = '=HYPERLINK("bad")'
 assert.ok(csvReport(state, '2000-01-01', '2100-12-31').includes("'=HYPERLINK"))
 assert.ok(csvReport(state, '2000-01-01', '2100-12-31').includes('DATA SIMULASI'))
+const hiddenDraft = saveRequest(state, member.id, { title: '', description: '', amount: '', date: '', attachment: null }, true)
+const memberHistory = requestHistory(state, member, '2000-01-01', '2100-12-31')
+assert.ok(memberHistory.some(item => item.id === hiddenDraft))
+assert.ok(memberHistory.every(item => item.applicantId === member.id))
+const chairHistory = requestHistory(state, chair, '2000-01-01', '2100-12-31')
+assert.equal(chairHistory.some(item => item.id === hiddenDraft), false)
+assert.ok(chairHistory.some(item => item.id === 'REQ-1001'))
+assert.throws(() => requestHistory(state, chair, '2026-02-01', '2026-01-01'), /Tanggal awal/)
+const csvHistory = csvReport(state, '2000-01-01', '2100-12-31', chair)
+assert.ok(csvHistory.includes('Riwayat permintaan dana'))
+assert.ok(csvHistory.includes('REQ-1001'))
+assert.equal(csvReport(state, '2000-01-01', '2100-12-31').includes('Riwayat permintaan dana'), false)
 saveCategory(state, treasurer.id, { name: 'Kategori Uji', type: 'Pemasukan' })
 assert.throws(() => saveCategory(state, treasurer.id, { name: 'Kategori Uji', type: 'Pemasukan' }), /sudah ada/)
 assert.throws(() => saveCategory(state, treasurer.id, { id: 'CAT-3', name: 'Iuran Kas', type: 'Pengeluaran' }), /sudah dipakai/)
@@ -87,4 +99,4 @@ await assert.rejects(readFile(new File(['<svg/>'], 'bad.svg', { type: 'image/svg
 const checked = await readFile(new File([pdf.blob], 'RAB.pdf', { type: 'application/pdf' }))
 assert.equal(checked.blob.type, 'application/pdf')
 assert.equal(balance(original), 24850000)
-console.log('SIKAS self-check passed: auth, roles, drafts, resubmission, threshold, validation, payout, duplicate protection, balance, reports, CSV, master data, notifications, uploads.')
+console.log('SIKAS self-check passed: auth, roles, drafts, resubmission, threshold, validation, payout, duplicate protection, balance, reports, request history, CSV, master data, notifications, uploads.')

@@ -175,10 +175,16 @@ export function report(state, start, end) {
   daily.set(end, running)
   return { rows, opening, income, expense, closing: opening + income - expense, daily: [...daily].sort(([a], [b]) => a.localeCompare(b)) }
 }
-export function csvReport(state, start, end) {
+export function requestHistory(state, actor, start, end) {
+  validDate(start); validDate(end)
+  if (start > end) fail('Tanggal awal harus sebelum atau sama dengan tanggal akhir.')
+  return state.requests.filter((item) => canRead(actor, item) && item.createdAt.slice(0, 10) >= start && item.createdAt.slice(0, 10) <= end).sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+}
+export function csvReport(state, start, end, actor = null) {
   const data = report(state, start, end)
   const cell = (value) => `"${String(value ?? '').replace(/^[\s]*[=+@-]/, "'$&").replaceAll('"', '""')}"`
   const rows = [ ['SIKAS Ormawa - DATA SIMULASI'], ['Periode', start, end], ['Saldo awal', data.opening], ['Pemasukan', data.income], ['Pengeluaran', data.expense], ['Saldo akhir', data.closing], [], ['ID', 'Tanggal', 'Keterangan', 'Jenis', 'Kategori', 'Nominal (IDR)', 'Permintaan', 'Pencatat', 'Waktu pencatatan'], ...data.rows.map((item) => [item.id, item.date, item.title, item.type, categoryName(state, item.categoryId), item.amount, item.requestId, item.actorName, item.createdAt]) ]
+  if (actor) rows.push([], ['Riwayat permintaan dana'], ['ID', 'Tanggal ajuan', 'Kegiatan', 'Pengaju', 'Status', 'Nominal (IDR)', 'Keputusan terakhir', 'Catatan'], ...requestHistory(state, actor, start, end).map((item) => [item.id, item.createdAt.slice(0, 10), item.title, userById(state, item.applicantId)?.name || '', item.status, item.amount, item.history.at(-1)?.actorName || '', item.history.at(-1)?.note || '']))
   return '\uFEFF' + rows.map((row) => row.map(cell).join(',')).join('\r\n')
 }
 
